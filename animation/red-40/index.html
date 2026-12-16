@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Red 40 - Smilian Jack Cibic</title>
+    <link rel="stylesheet" href="../../css/style.css">
+    <style>.lightbox-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.9); z-index: 9999; cursor: pointer; align-items: center; justify-content: center; padding: 2rem; box-sizing: border-box; }.lightbox-overlay.open { display: flex; }.lightbox-overlay img, .lightbox-overlay video { max-width: 100%; max-height: 100%; object-fit: contain; pointer-events: auto; }.lightbox-overlay img { pointer-events: none; }</style>
+</head>
+<body>
+    <div class="container">
+        <!-- Left Navigation Column -->
+        <nav class="nav-column">
+            <h1 class="site-title"><a href="../../index.html">Smilian Jack Cibic</a></h1>
+            <ul class="nav-menu">
+                <li><a href="../../music/index.html">music</a></li>
+                <li><a href="../index.html" class="active">animation</a></li>
+                <li><a href="../../drawing/index.html">drawing</a></li>
+                <li><a href="../../other-work/index.html">other work</a></li>
+                <li><a href="../../about/index.html">about</a></li>
+                <li><a href="../../contact.html">contact</a></li>
+            </ul>
+        </nav>
+
+        <!-- Right Content Column -->
+        <main class="content-column">
+            <div class="page-content">
+                <h1 class="page-title">Red 40</h1>
+                <div id="lightbox" class="lightbox-overlay" onclick="if(event.target===this){var v=document.getElementById('lightbox-video');v.pause();v.removeAttribute('src');document.getElementById('lightbox-img').style.display='';v.style.display='none';this.classList.remove('open');this.setAttribute('aria-hidden','true');}" aria-hidden="true"><img src="" alt="" id="lightbox-img"><video id="lightbox-video" controls playsinline style="display: none;" onclick="event.stopPropagation()"></video></div>
+                <iframe src="https://www.youtube.com/embed/ZuKEOntsgI4" class="video-embed" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                <p class="image-caption">3D music video made with Blender!</p>
+                <div style="display: flex; gap: 1.5rem; flex-wrap: nowrap; align-items: flex-start; margin-bottom: 1.5rem;">
+                    <video class="main-image" autoplay loop muted playsinline style="width: 50%; flex: 1 1 0; min-width: 0; cursor: pointer;" onclick="openLightbox(this)">
+                        <source src="../../img/RED40_record_player.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                    <img src="../../img/RED40_room.webp" alt="Red 40 - first-person view of the tiled room" class="main-image" style="width: 50%; flex: 1 1 0; min-width: 0; cursor: pointer;" onclick="openLightbox(this)">
+                </div>
+                <div style="display: flex; gap: 1.5rem; flex-wrap: nowrap; align-items: flex-start; margin-bottom: 1.5rem;">
+                    <img src="../../img/RED40_stage.png" alt="Red 40 - dancer on stage" class="main-image" style="width: 50%; flex: 1 1 0; min-width: 0; cursor: pointer;" onclick="openLightbox(this)">
+                    <img src="../../img/RED40_houses.png" alt="Red 40 - band by the houses and lake" class="main-image" style="width: 50%; flex: 1 1 0; min-width: 0; cursor: pointer;" onclick="openLightbox(this)">
+                </div>
+                <img src="../../img/RED40_band.webp" alt="Red 40 - band character turnaround" class="main-image" style="cursor: pointer;" onclick="openLightbox(this)">
+            </div>
+            <script>function openLightbox(el){var lb=document.getElementById('lightbox');var lbImg=document.getElementById('lightbox-img');var lbVideo=document.getElementById('lightbox-video');if(el.tagName==='VIDEO'){var src=el.querySelector('source');if(src){lbVideo.src=src.src;lbVideo.load();}lbImg.style.display='none';lbVideo.style.display='block';lbVideo.play();}else{lbVideo.pause();lbVideo.removeAttribute('src');lbVideo.style.display='none';lbImg.style.display='block';lbImg.src=el.src;lbImg.alt=el.alt;}lb.classList.add('open');lb.setAttribute('aria-hidden','false');}</script>
+        </main>
+    </div>
+</body>
+</html>
