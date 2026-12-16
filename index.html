@@ -23,8 +23,6 @@
         .home-grid .image-grid a { display: block; width: 100%; }
         .home-grid .image-grid img { width: 100% !important; height: auto; aspect-ratio: 4 / 3; max-height: none; object-fit: contain !important; display: block; }
         #animation .image-grid { grid-template-columns: repeat(3, 1fr); }
-        #animation .image-grid .featured { grid-column: 1 / -1; }
-        #animation .image-grid .featured img { aspect-ratio: 16 / 9; object-fit: cover !important; }
         .section-row { display: grid; grid-template-columns: 2fr 1fr; gap: 20px; }
         .section-row .image-grid { grid-template-columns: repeat(2, 1fr); }
         .section-row #other-work .image-grid { grid-template-columns: 1fr; }
@@ -33,7 +31,6 @@
         .about-row .page-description { margin-top: 0; }
         @media (max-width: 768px) {
             #animation .image-grid, .section-row, .section-row .image-grid { grid-template-columns: 1fr; }
-            #animation .image-grid .featured { grid-column: auto; }
             .about-row { flex-direction: column; }
             .about-row img { max-width: 100% !important; flex: none; }
         }
@@ -82,9 +79,9 @@
             <section id="animation" class="page-content page-section">
                 <h2 class="section-title">animation</h2>
                 <div class="image-grid">
-                    <div class="featured">
+                    <div>
                         <a href="animation/red-40/index.html">
-                            <img src="https://img.youtube.com/vi/ZuKEOntsgI4/maxresdefault.jpg" alt="Red 40">
+                            <img src="https://img.youtube.com/vi/ZuKEOntsgI4/maxresdefault.jpg" alt="Red 40" style="object-fit: cover !important;">
                         </a>
                         <p class="caption">Red 40 - Hex Girlfriend (Official Music Video)</p>
                     </div>
