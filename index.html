@@ -15,7 +15,27 @@
             color: #ff0000;
             text-transform: lowercase;
             display: block;
-            margin-bottom: 3rem;
+            margin-bottom: 1.5rem;
+        }
+        /* Home page layout */
+        .home-grid .image-grid { gap: 30px 20px; }
+        .home-grid .image-grid > div { justify-content: flex-start; }
+        .home-grid .image-grid a { display: block; width: 100%; }
+        .home-grid .image-grid img { width: 100% !important; height: auto; aspect-ratio: 4 / 3; max-height: none; object-fit: contain !important; display: block; }
+        #animation .image-grid { grid-template-columns: repeat(3, 1fr); }
+        #animation .image-grid .featured { grid-column: 1 / -1; }
+        #animation .image-grid .featured img { aspect-ratio: 16 / 9; object-fit: cover !important; }
+        .section-row { display: grid; grid-template-columns: 2fr 1fr; gap: 20px; }
+        .section-row .image-grid { grid-template-columns: repeat(2, 1fr); }
+        .section-row #other-work .image-grid { grid-template-columns: 1fr; }
+        .about-row { display: flex; gap: 40px; align-items: flex-start; }
+        .about-row img { flex: 0 0 40%; max-width: 40% !important; margin: 0; }
+        .about-row .page-description { margin-top: 0; }
+        @media (max-width: 768px) {
+            #animation .image-grid, .section-row, .section-row .image-grid { grid-template-columns: 1fr; }
+            #animation .image-grid .featured { grid-column: auto; }
+            .about-row { flex-direction: column; }
+            .about-row img { max-width: 100% !important; flex: none; }
         }
     </style>
 </head>
@@ -35,7 +55,7 @@
         </nav>
 
         <!-- Right Content Column -->
-        <main class="content-column">
+        <main class="content-column home-grid">
             <section class="page-content">
                 <img src="img/Red_pig.png" alt="Main Image" class="main-image">
                 <p class="image-caption">my archetypal piggy</p>
@@ -62,9 +82,9 @@
             <section id="animation" class="page-content page-section">
                 <h2 class="section-title">animation</h2>
                 <div class="image-grid">
-                    <div>
+                    <div class="featured">
                         <a href="animation/red-40/index.html">
-                            <img src="https://img.youtube.com/vi/ZuKEOntsgI4/maxresdefault.jpg" alt="Red 40" style="aspect-ratio: 4 / 3; object-fit: cover;">
+                            <img src="https://img.youtube.com/vi/ZuKEOntsgI4/maxresdefault.jpg" alt="Red 40">
                         </a>
                         <p class="caption">Red 40 - Hex Girlfriend (Official Music Video)</p>
                     </div>
@@ -107,6 +127,7 @@
                 </div>
             </section>
 
+            <div class="section-row">
             <section id="drawing" class="page-content page-section">
                 <h2 class="section-title">drawing</h2>
                 <div class="image-grid">
@@ -136,10 +157,12 @@
                     </div>
                 </div>
             </section>
+            </div>
 
             <section id="about" class="page-content page-section">
                 <h2 class="section-title">about</h2>
-                <img src="img/IAN_BIO.jpg" alt="Ian Cibic" class="main-image" style="max-width: 60%;">
+                <div class="about-row">
+                <img src="img/IAN_BIO.jpg" alt="Ian Cibic" class="main-image">
                 <p class="page-description">
                     Smilian Jack Cibic (1999) or Ian Cibic for short is a music, drawing and people person.
                     He works and lives between London and Northern Italy.
@@ -147,6 +170,7 @@
                     Ian has worked as a musician, animator, writer and events coordinator.
                     Thanks to his friend Yev, he can also code a website...
                 </p>
+                </div>
             </section>
 
             <section id="contact" class="page-content page-section">
